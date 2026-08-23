@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELUNE — Quiet Luxury, Real Craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<styl>
+:root{
+  --burgundy:      #5C1A28;
+  --burgundy-deep: #3D0F1A;
+  --plum-black:    #1B1013;
+  --ivory:         #F6F0E8;
+  --ivory-dim:     #E7DDD0;
+  --brass:         #B08D57;
+  --brass-soft:    #CBAE7C;
+  --line:          rgba(246,240,232,.14);
+  --shadow-deep:   0 30px 60px -20px rgba(0,0,0,.55);
+
+  --display: 'Cormorant Garamond', serif;
+  --body:    'Jost', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  background: var(--plum-black);
+  color: var(--ivory);
+  font-family: var(--body);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+body.no-scroll{ overflow:hidden; height:100vh; }
+
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; border:none; background:none; cursor:pointer; color:inherit; }
+img{ display:block; max-width:100%; }
+
+.ar{ font-family: var(--display); font-style: italic; }
+
+.eyebrow{
+  font-size: .72rem;
+  letter-spacing: .3em;
+  color: var(--brass-soft);
+  text-transform: uppercase;
+}
+.gold-rule{
+  width: 64px; height: 1px;
+  background: linear-gradient(90deg, var(--brass), transparent);
+  margin: 18px auto;
+}
+.shot{
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #0f0a0b;
+}
+.shot img{
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(45%) contrast(1.08) brightness(.92);
+  transition: transform .5s cubic-bezier(.2,.7,.3,1), filter .5s ease;
+}
+.shot::after{
+  content:'';
+  position:absolute; inset:0;
+  background: var(--tint, var(--burgundy));
+  mix-blend-mode: color;
+  opacity: .5;
+  pointer-events:none;
+}
+.shot::before{
+  content:'';
+  position:absolute; inset:0;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.45);
+  pointer-events:none;
+  z-index:2;
+}
+#intro{
+  position: fixed; inset:0; z-index: 999;
+  background: #0d0709;
+  display: flex; align-items:center; justify-content:center;
+  animation: introExit .7s ease forwards;
+  animation-delay: 7.5s;
+}
+.intro-media{
+  position:absolute; inset:0;
+  overflow:hidden;
+}
+.intro-media img{
+  width:100%; height:100%; object-fit:cover;
+  filter: grayscale(40%) contrast(1.1) brightness(.55);
+  transform: scale(1.05);
+  animation: introZoom 8s cubic-bezier(.25,.6,.35,1) forwards;
+}
+.intro-media::after{
+  content:'';
+  position:absolute; inset:0;
+  background: var(--burgundy);
+  mix-blend-mode: color;
+  opacity:.55;
+}
+.intro-media::before{
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(to top, rgba(10,6,7,.85), rgba(10,6,7,.15) 45%, rgba(10,6,7,.6));
+  z-index:1;
+}
+
+.intro-stage{
+  position: relative; z-index: 2;
+  width: min(70vw, 420px);
+  text-align: center;
+}
+.intro-mark{
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: .45em;
+  padding-inline-start: .45em;
+  color: var(--ivory);
+  opacity: 0;
+  animation: fadeIn .9s ease forwards .2s;
+  margin-bottom: 22px;
+}
+.callout{
+  font-size: .68rem;
+  letter-spacing: .1em;
+  color: var(--brass-soft);
+  opacity: 0;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.callout.c1{ animation: fadeIn .7s ease forwards 3.0s; }
+.callout.c2{ animation: fadeIn .7s ease forwards 4.3s; }
+.callout.c3{ animation: fadeIn .7s ease forwards 5.5s; }
+
+.intro-tagline{
+  margin-top: 26px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--ivory-dim);
+  opacity: 0;
+  animation: fadeIn .8s ease forwards 6.6s;
+}
+.intro-skip{
+  position: absolute; z-index:3;
+  bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-size: .68rem; letter-spacing: .2em;
+  color: var(--ivory-dim); opacity:.5;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  animation: fadeIn .6s ease forwards 2.5s;
+}
+.intro-skip:hover{ opacity: .9; }
+
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes introZoom{
+  0%   { transform: scale(1.05); }
+  100% { transform: scale(1.32); }
+}
+@keyframes introExit{
+  from{ opacity:1; visibility:visible; }
+  to{ opacity:0; visibility:hidden; pointer-events:none; }
+}
+
+/* ============================================================
+   HEADER — no phone number here by design; kept for the footer
+============================================================ */
+header{
+  position: fixed; top:0; inset-inline:0; z-index: 100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 22px clamp(20px,5vw,64px);
+  background: linear-gradient(to bottom, rgba(13,7,9,.85), transparent);
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 8.1s;
+}
+.logo{ font-family: var(--display); font-style: italic; font-size: 1.5rem; letter-spacing: .12em; }
+nav ul{ display:flex; gap: 34px; list-style:none; }
+nav a{ font-size: .78rem; letter-spacing:.1em; color: var(--ivory-dim); transition: color .3s; }
+nav a:hover{ color: var(--brass-soft); }
+@media (max-width: 780px){ nav{ display:none; } }
+
+.hero{
+  min-height: 100vh;
+  display:flex; align-items:center; justify-content:center;
+  position: relative;
+  padding: 140px 24px 80px;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(92,26,40,.35), transparent 60%),
+    var(--plum-black);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items:center;
+  gap: 60px;
+  max-width: 1180px;
+  width:100%;
+}
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns: 1fr; text-align:center; }
+  .hero-visual{ order:-1; max-width: 280px; margin:0 auto 20px; }
+}
+.hero-copy h1{
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.hero-copy h1 em{ font-style: italic; color: var(--brass-soft); }
+.hero-copy p{
+  margin-top: 22px; max-width: 460px;
+  color: var(--ivory-dim); line-height: 1.9; font-size: .98rem;
+}
+.hero-ctas{ margin-top: 40px; display:flex; gap: 18px; flex-wrap:wrap; }
+@media (max-width:900px){ .hero-ctas{ justify-content:center; } }
+
+.btn{
+  padding: 15px 32px; font-size: .78rem; letter-spacing: .12em;
+  border-radius: 999px; transition: all .35s ease; display:inline-block;
+}
+.btn-primary{ background: var(--brass); color: var(--plum-black); }
+.btn-primary:hover{ background: var(--ivory); transform: translateY(-2px); }
+.btn-outline{ border: 1px solid var(--line); color: var(--ivory); }
+.btn-outline:hover{ border-color: var(--brass-soft); color: var(--brass-soft); }
+
+.hero-visual{ animation: floatBag 6s ease-in-out infinite; border-radius: 18px; overflow:hidden; box-shadow: var(--shadow-deep); }
+@keyframes floatBag{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+
+.section{ padding: 120px clamp(20px,6vw,64px); }
+.section-head{ text-align:center; max-width: 640px; margin: 0 auto 64px; }
+.section-head h2{ font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); margin-top: 10px; }
+.section-head p{ color: var(--ivory-dim); margin-top: 16px; line-height:1.8; font-size:.95rem; }
+
+.reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in{ opacity:1; transform: translateY(0); }
+
+.collection{ background: linear-gradient(to bottom, transparent, rgba(92,26,40,.08), transparent); }
+.product-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+@media (max-width: 980px){
+  .product-grid{ grid-template-columns: repeat(2, 1fr); gap: 22px; }
+}
+@media (max-width: 560px){
+  .product-grid{ grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-card{ padding: 16px 12px 18px !important; }
+}
+
+.product-card{
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 20px 24px;
+  text-align:center;
+  transition: border-color .35s ease, background .35s ease;
+}
+.product-card:hover{ border-color: rgba(176,141,87,.4); background: rgba(255,255,255,.035); }
+
+.product-media{ margin-bottom: 18px; cursor: pointer; }
+.product-media .shot img{ transform: scale(1); }
+.product-media:hover .shot img,
+.product-media.popped .shot img{ transform: scale(1.1); }
+.product-media:hover .shot,
+.product-media.popped .shot{ box-shadow: 0 22px 34px rgba(0,0,0,.5); }
+
+.product-info h3{ font-family: var(--display); font-weight: 500; font-size: 1.25rem; color: var(--ivory); }
+.product-price{ margin-top: 6px; font-size: .92rem; letter-spacing:.03em; color: var(--brass-soft); display:inline-block; }
+
+.qty-control{
+  margin: 16px auto 14px;
+  display:inline-flex; align-items:center; gap: 14px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px;
+}
+.qty-btn{ width: 24px; height:24px; border-radius:50%; color: var(--ivory-dim); font-size: 1rem; transition: color .25s; }
+.qty-btn:hover{ color: var(--brass-soft); }
+.qty-value{ font-size:.88rem; min-width: 14px; text-align:center; }
+
+.order-btn{
+  display:block; width:100%; padding: 11px 0; border-radius: 999px;
+  background: transparent; border: 1px solid var(--brass); color: var(--brass-soft);
+  font-size: .72rem; letter-spacing: .1em; transition: all .3s ease;
+}
+.order-btn:hover{ background: var(--brass); color: var(--plum-black); }
+
+.atelier{ display:grid; grid-template-columns: .8fr 1fr; gap: 70px; align-items:center; max-width: 1100px; margin: 0 auto; }
+@media (max-width: 860px){ .atelier{ grid-template-columns:1fr; text-align:center; } }
+.atelier-visual{ max-width: 260px; margin: 0 auto; border-radius: 18px; overflow:hidden; box-shadow: var(--shadow-deep); }
+.atelier-copy h2{ font-family: var(--display); font-weight:500; font-size: clamp(1.9rem,3.6vw,2.6rem); margin-bottom: 20px; }
+.atelier-copy p{ color: var(--ivory-dim); line-height:1.95; margin-bottom: 16px; font-size:.96rem; }
+
+.stat-row{ display:flex; gap: 46px; margin-top: 32px; justify-content:flex-start; }
+@media (max-width:860px){ .stat-row{ justify-content:center; } }
+.stat-row div{ text-align:center; }
+.stat-row strong{ display:block; font-family:var(--display); font-size:1.9rem; color:var(--brass-soft); }
+.stat-row span{ font-size:.7rem; letter-spacing:.08em; color: var(--ivory-dim); }
+
+.contact{ text-align:center; background: var(--burgundy-deep); position: relative; }
+.contact h2{ font-family: var(--display); font-style:italic; font-weight:500; font-size: clamp(2rem,4vw,2.8rem); }
+.contact p{ color: var(--ivory-dim); margin-top:14px; }
+.contact-actions{ margin-top: 36px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+
+footer{
+  padding: 40px 20px 28px;
+  text-align:center;
+  background: #0d0709;
+  font-size: .78rem;
+  color: rgba(246,240,232,.65);
+  letter-spacing: .02em;
+}
+footer .phone-line{
+  font-size: .95rem;
+  color: var(--ivory);
+  margin-bottom: 10px;
+}
+footer .phone-line a{ color: var(--brass-soft); direction: ltr; display:inline-block; }
+footer .credit{ margin-top: 10px; font-size:.7rem; color: rgba(246,240,232,.4); }
+footer .credit b{ color: var(--brass-soft); font-weight:500; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body class="no-scroll">
+
+<!-- ============================================================
+     INTRO — 8 second reveal, built on a real product photograph
+============================================================ -->
+<div id="intro">
+  <div class="intro-media">
+    <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+         alt="Structured leather satchel with gold hardware">
+  </div>
+  <div class="intro-stage">
+    <div class="intro-mark">VELUNE</div>
+    <div class="callout c1">Full-grain leather</div>
+    <div class="callout c2">Solid brass hardware</div>
+    <div class="callout c3">Signature burgundy</div>
+    <div class="intro-tagline">Quiet luxury, worn with ease</div>
+  </div>
+  <div class="intro-skip" id="skipIntro">Skip</div>
+</div>
+
+<header>
+  <div class="logo">VELUNE</div>
+  <nav>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#atelier">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Autumn Collection</span>
+      <h1>Details that stay<br><em>quiet, on purpose</em></h1>
+      <p>VELUNE is an Egyptian bag studio built on Italian leather and understated brass hardware — for women who choose craft over noise.</p>
+      <div class="hero-ctas">
+        <a href="#collection" class="btn btn-primary">Shop the Collection</a>
+        <a href="#atelier" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shot" style="--tint:var(--burgundy); aspect-ratio:1/1;">
+        <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="VELUNE burgundy leather bag">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section collection" id="collection">
+  <div class="section-head reveal">
+    <span class="eyebrow">The Collection</span>
+    <h2>Six pieces, one story</h2>
+    <p>Every VELUNE bag is made in a limited run, by hand. Pick your color and become part of it.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#5C1A28;">
+          <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Burgundy Classic bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Burgundy Classic</h3>
+        <span class="product-price">1,650 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Burgundy Classic" data-price="1650">Order Now</button>
+      </div>
+    </article>
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#100a0c;">
+          <img src="https://images.unsplash.com/photo-1603219527847-24c87f552a77?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Noir Night bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Noir Night</h3>
+        <span class="product-price">1,450 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Noir Night" data-price="1450">Order Now</button>
+      </div>
+    </article>
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#A48A6C;">
+          <img src="https://images.unsplash.com/photo-1624687943971-e86af76d57de?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Camel Sand bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Camel Sand</h3>
+        <span class="product-price">1,590 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Camel Sand" data-price="1590">Order Now</button>
+      </div>
+    </article>
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#8C5A57;">
+          <img src="https://images.unsplash.com/photo-1637759292654-a12cb2be085e?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Rose Fog bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Rose Fog</h3>
+        <span class="product-price">1,720 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Rose Fog" data-price="1720">Order Now</button>
+      </div>
+    </article>
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#3D0F1A;">
+          <img src="https://images.unsplash.com/photo-1691480250099-a63081ecfcb8?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Mini Burgundy bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Mini Burgundy</h3>
+        <span class="product-price">1,290 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Mini Burgundy" data-price="1290">Order Now</button>
+      </div>
+    </article>
+
+    <article class="product-card reveal">
+      <div class="product-media" data-pop>
+        <div class="shot" style="--tint:#221417;">
+          <img src="https://images.unsplash.com/photo-1622560480654-d96214fdc887?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Onyx Luxe bag">
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>Onyx Luxe</h3>
+        <span class="product-price">1,890 EGP</span>
+        <div class="qty-control">
+          <button class="qty-btn" data-action="minus">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn" data-action="plus">+</button>
+        </div>
+        <button class="order-btn" data-name="Onyx Luxe" data-price="1890">Order Now</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section" id="atelier">
+  <div class="atelier">
+    <div class="atelier-visual reveal shot" style="--tint:var(--burgundy); aspect-ratio:4/5;">
+      <img src="https://images.unsplash.com/photo-1624687943971-e86af76d57de?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="VELUNE atelier leather craft">
+    </div>
+    <div class="atelier-copy reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>Every stitch has a reason</h2>
+      <p>VELUNE started with one idea: a bag isn't just an accessory, it's a piece that speaks for the woman carrying it. That's why we choose our leather carefully, and let local makers work at their own pace, without rushing.</p>
+      <p>No mass repeats, no random details. Each piece is checked more than once before it reaches you. <span class="ar">صناعة يدوية بجودة حقيقية.</span></p>
+      <div class="stat-row">
+        <div><strong>100%</strong><span>Real leather</span></div>
+        <div><strong>Handmade</strong><span>Local craft</span></div>
+        <div><strong>Limited</strong><span>Run per piece</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <span class="eyebrow">Contact</span>
+  <div class="gold-rule"></div>
+  <h2>Ready to order?</h2>
+  <p>Message us on WhatsApp or call directly, and we'll get back to you fast.</p>
+  <div class="contact-actions">
+    <a class="btn btn-primary" href="https://wa.me/201050996782?text=Hi%20VELUNE%2C%20I%27d%20like%20to%20ask%20about%20the%20collection" target="_blank" rel="noopener">Message on WhatsApp</a>
+    <a class="btn btn-outline" href="tel:+201050996782">Call Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="phone-line">للطلب والتواصل: <a href="tel:+201050996782">01050996782</a></div>
+  <div>© 2026 VELUNE — All rights reserved</div>
+  <div class="credit">Design &amp; development: <b>Malak</b></div>
+</footer>
+
+<script>
+
+(function(){
+  var INTRO_DURATION = 8200;
+  var intro = document.getElementById('intro');
+  var body = document.body;
+
+  function endIntro(){
+    body.classList.remove('no-scroll');
+    if (intro) intro.style.display = 'none';
+  }
+
+  var introTimer = setTimeout(endIntro, INTRO_DURATION);
+
+  var skip = document.getElementById('skipIntro');
+  if (skip){
+    skip.addEventListener('click', function(){
+      clearTimeout(introTimer);
+      endIntro();
+    });
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .18 });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  document.querySelectorAll('.product-card').forEach(function(card){
+    var qtyValue = card.querySelector('.qty-value');
+    var minus = card.querySelector('[data-action="minus"]');
+    var plus = card.querySelector('[data-action="plus"]');
+
+    minus.addEventListener('click', function(){
+      var v = parseInt(qtyValue.textContent, 10);
+      if (v > 1) qtyValue.textContent = v - 1;
+    });
+    plus.addEventListener('click', function(){
+      var v = parseInt(qtyValue.textContent, 10);
+      qtyValue.textContent = v + 1;
+    });
+
+    var media = card.querySelector('[data-pop]');
+    media.addEventListener('click', function(){
+      media.classList.toggle('popped');
+    });
+
+    var orderBtn = card.querySelector('.order-btn');
+    orderBtn.addEventListener('click', function(){
+      var name = orderBtn.dataset.name;
+      var price = orderBtn.dataset.price;
+      var qty = qtyValue.textContent;
+      var msg = encodeURIComponent('Hi VELUNE, I would like to order: ' + name + ' x ' + qty + ' (' + price + ' EGP each)');
+      window.open('https://wa.me/201050996782?text=' + msg, '_blank');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
